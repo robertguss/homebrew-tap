@@ -1,9 +1,9 @@
 class Arvo < Formula
   desc "Calm, batteries-included Inertia v2 web framework for Mo with native Auth and SQLite/MoDB"
   homepage "https://github.com/robertguss/arvo"
-  url "https://github.com/robertguss/arvo/archive/refs/tags/v0.5.1.tar.gz"
-  sha256 "fc071e5f2bdf4ce28f2505536c8576dbf4a391ea568d810dcf5a22c43070a854"
-  version "0.5.1"
+  url "https://github.com/robertguss/arvo/archive/refs/tags/v0.6.0.tar.gz"
+  sha256 "ad0d3a8d3ab972385fc86143fbd5a68d94e2ca8b4c5eb6c306033e77c2642bc1"
+  version "0.6.0"
   license "MIT"
 
   head "https://github.com/robertguss/arvo.git", branch: "main"
