@@ -1,7 +1,7 @@
 class Dana < Formula
   desc "Fast, private, database-native data language with PII/FERPA tracking"
   homepage "https://github.com/robertguss/dana"
-  version "0.7.2"
+  version "0.7.3"
   license any_of: ["MIT", "Apache-2.0"]
 
   head do
@@ -17,13 +17,13 @@ class Dana < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/robertguss/dana/releases/download/v0.7.2/dana-v0.7.2-aarch64-macos.tar.gz"
-      sha256 "afdbc84ffab67690acdf1451afb1f8acad794dc6f06edcc086af2f83d24b47fe"
+      url "https://github.com/robertguss/dana/releases/download/v0.7.3/dana-v0.7.3-aarch64-macos.tar.gz"
+      sha256 "a917e913177a1119317e5058f60ca49eb4a539cf00af6e55f3fcadaa0ae71945"
     end
 
     on_intel do
-      url "https://github.com/robertguss/dana/archive/refs/tags/v0.7.2.tar.gz"
-      sha256 "32f2b1efe6d71ed7966626e7e50cebf50c2d3fad074c695f8542b25acf2b59c2"
+      url "https://github.com/robertguss/dana/archive/refs/tags/v0.7.3.tar.gz"
+      sha256 "6affcf82015562080df41f38b0e40781d3e0e3554a9a6ba0294ce9c17b773fad"
       depends_on "pkg-config" => :build
       depends_on "rust" => :build
     end
@@ -31,13 +31,13 @@ class Dana < Formula
 
   on_linux do
     on_intel do
-      url "https://github.com/robertguss/dana/releases/download/v0.7.2/dana-v0.7.2-x86_64-linux.tar.gz"
-      sha256 "ac7f13dead2477fc4e900732cf2241704514d6d6d52df67d83468bd83f79bb0f"
+      url "https://github.com/robertguss/dana/releases/download/v0.7.3/dana-v0.7.3-x86_64-linux.tar.gz"
+      sha256 "a1566d472660dd391c5348987dd9e67f73aaf938e8178aada9ea43514a9622cd"
     end
 
     on_arm do
-      url "https://github.com/robertguss/dana/archive/refs/tags/v0.7.2.tar.gz"
-      sha256 "32f2b1efe6d71ed7966626e7e50cebf50c2d3fad074c695f8542b25acf2b59c2"
+      url "https://github.com/robertguss/dana/archive/refs/tags/v0.7.3.tar.gz"
+      sha256 "6affcf82015562080df41f38b0e40781d3e0e3554a9a6ba0294ce9c17b773fad"
       depends_on "pkg-config" => :build
       depends_on "rust" => :build
     end
