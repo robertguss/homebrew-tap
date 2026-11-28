@@ -8,16 +8,23 @@ Official Homebrew tap for [Dana](https://github.com/robertguss/dana) (`dana`), [
 brew tap robertguss/tap
 
 brew install dana
-brew install modb               # pulls mo automatically once mo has a tagged release
-brew install --HEAD mo          # until the first Rust-era v0.4.0+ tag is pushed
-brew install --HEAD arvo        # until the first v* tag is pushed (pulls mo + modb)
+brew install mo
+brew install modb               # depends on robertguss/tap/mo
+brew install arvo               # depends on robertguss/tap/mo and robertguss/tap/modb
 ```
 
 Or install directly without tapping first:
 
 ```sh
 brew install robertguss/tap/dana
+brew install robertguss/tap/mo
 brew install robertguss/tap/modb
+brew install robertguss/tap/arvo
+```
+
+Optional bleeding-edge `--HEAD` builds from `main`:
+
+```sh
 brew install --HEAD robertguss/tap/mo
 brew install --HEAD robertguss/tap/arvo
 ```
@@ -29,19 +36,20 @@ dana --version
 mo --version
 modb --help
 arvo --help
-brew test robertguss/tap/dana
+brew test robertguss/tap/dana robertguss/tap/mo robertguss/tap/modb robertguss/tap/arvo
 ```
 
 ## Upgrade
 
 ```sh
 brew update
-brew upgrade dana modb
-brew upgrade --fetch-HEAD mo arvo
+brew upgrade dana mo modb arvo
 ```
 
 ## Notes
 
 - **Dana:** Apple Silicon macOS and `x86_64` Linux install prebuilt release binaries; Intel macOS, ARM Linux, and `--HEAD` build from source with Rust + `pkg-config`.
-- **MoDB (`v0.9.0`):** Installs `modb` CLI and `modb-mcp` bridge wired to `mo`.
-- **Mo & Arvo (`--HEAD` until first release tag):** Pushing a `v*` tag to `robertguss/mo` or `robertguss/arvo` triggers `.github/workflows/release.yml`, publishes the GitHub Release, and updates `Formula/mo.rb` (with prebuilt binaries for Apple Silicon macOS & `x86_64` Linux) / `Formula/arvo.rb` in this tap automatically.
+- **Mo:** Apple Silicon macOS and `x86_64` Linux install prebuilt release binaries; Intel macOS, ARM Linux, and `--HEAD` build from source with Rust.
+- **MoDB:** Installs `modb` CLI and `modb-mcp` bridge wired to `mo`.
+- **Arvo:** Installs `arvo` CLI wired to `mo` and `modb`.
+- **Automation:** Pushing a `v*` tag to any of the four repositories triggers its `.github/workflows/release.yml` workflow, publishes the GitHub Release, and updates its formula in this tap automatically.
