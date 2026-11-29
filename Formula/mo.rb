@@ -1,7 +1,7 @@
 class Mo < Formula
   desc "AI-first systems programming language with built-in capabilities, testing, and web server"
   homepage "https://github.com/robertguss/mo"
-  version "0.6.0"
+  version "0.6.1"
   license any_of: ["MIT", "Apache-2.0"]
 
   head do
@@ -11,26 +11,26 @@ class Mo < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/robertguss/mo/releases/download/v0.6.0/mo-v0.6.0-aarch64-macos.tar.gz"
-      sha256 "68e8db27e83ec6380023ce715d8648e91c7b8f4bbae91bab8c739e891ea34add"
+      url "https://github.com/robertguss/mo/releases/download/v0.6.1/mo-v0.6.1-aarch64-macos.tar.gz"
+      sha256 "2b46ce58e9140606c48fe7e01b87ea725522bf1404650c626c9ce8c4850dc87c"
     end
 
     on_intel do
-      url "https://github.com/robertguss/mo/archive/refs/tags/v0.6.0.tar.gz"
-      sha256 "0df82cec69fb75fafd411d0b9ac1cd15ccb3ec155d562b5d7a36565f925e7321"
+      url "https://github.com/robertguss/mo/archive/refs/tags/v0.6.1.tar.gz"
+      sha256 "9054f620ae32f68f41140d6ab376ceb95a46cb624a53dc57dbe207285847fc28"
       depends_on "rust" => :build
     end
   end
 
   on_linux do
     on_intel do
-      url "https://github.com/robertguss/mo/releases/download/v0.6.0/mo-v0.6.0-x86_64-linux.tar.gz"
-      sha256 "52a8479b84f9e721849ed94129bc5a1e3366054002be30409f51856a415ececd"
+      url "https://github.com/robertguss/mo/releases/download/v0.6.1/mo-v0.6.1-x86_64-linux.tar.gz"
+      sha256 "148428c80f42972baf80fbed47451274225e267dd80fdb9e2060a383cbb365f8"
     end
 
     on_arm do
-      url "https://github.com/robertguss/mo/archive/refs/tags/v0.6.0.tar.gz"
-      sha256 "0df82cec69fb75fafd411d0b9ac1cd15ccb3ec155d562b5d7a36565f925e7321"
+      url "https://github.com/robertguss/mo/archive/refs/tags/v0.6.1.tar.gz"
+      sha256 "9054f620ae32f68f41140d6ab376ceb95a46cb624a53dc57dbe207285847fc28"
       depends_on "rust" => :build
     end
   end
