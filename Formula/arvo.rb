@@ -1,9 +1,9 @@
 class Arvo < Formula
   desc "Calm, batteries-included Inertia v2 web framework for Mo with native Auth and SQLite/MoDB"
   homepage "https://github.com/robertguss/arvo"
-  url "https://github.com/robertguss/arvo/archive/refs/tags/v0.6.1.tar.gz"
-  sha256 "f2dd3711babff87eb5ad249b9fd0b6d2ee29baa985ddcc816180716b35bf808a"
-  version "0.6.1"
+  url "https://github.com/robertguss/arvo/archive/refs/tags/v0.7.0.tar.gz"
+  sha256 "441954f827060b621a51ae5cbb88f468d923c7f7a1c6367b76f64c7ff491a23d"
+  version "0.7.0"
   license "MIT"
 
   head "https://github.com/robertguss/arvo.git", branch: "main"
@@ -43,6 +43,9 @@ class Arvo < Formula
     system bin/"arvo", "new", "smoke-app", "--dir", testpath/"smoke-app"
     assert_match Formula["modb"].opt_libexec.to_s, (testpath/"smoke-app/mo.toml").read
     system Formula["mo"].opt_bin/"mo", "check", testpath/"smoke-app/main.mo"
+    system bin/"arvo", "studio", "--app", "smoke-app", "--dry-run"
+    system bin/"arvo", "new", "bp-smoke", "--blueprint", "client-portal", "--db", "sqlite", "--dir", "bp-smoke"
+    system Formula["mo"].opt_bin/"mo", "check", testpath/"bp-smoke/main.mo"
     system bin/"arvo", "new", "mobrowse-smoke", "--mobrowse", "--dir", testpath/"mobrowse-smoke"
     assert_match Formula["mobrowse"].opt_libexec.to_s, (testpath/"mobrowse-smoke/mo.toml").read
     assert_predicate testpath/"mobrowse-smoke/test-mobrowse-e2e.mo", :exist?
