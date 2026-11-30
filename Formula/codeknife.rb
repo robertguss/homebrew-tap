@@ -1,7 +1,7 @@
 class Codeknife < Formula
   desc "Swiss Army Knife for deterministic code quality, autofix, security, and MCP"
   homepage "https://github.com/robertguss/codeknife"
-  version "0.1.0"
+  version "0.2.0"
   license any_of: ["MIT", "Apache-2.0"]
 
   head do
@@ -11,26 +11,26 @@ class Codeknife < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/robertguss/codeknife/releases/download/v0.1.0/codeknife-v0.1.0-aarch64-macos.tar.gz"
-      sha256 "5435289f8679759af2820b4a4c24aae502493067cb47c684a4d77890c319de03"
+      url "https://github.com/robertguss/codeknife/releases/download/v0.2.0/codeknife-v0.2.0-aarch64-macos.tar.gz"
+      sha256 "7de2b3f2a7b8b97830dc981162cae7ca3d1f328a552872a41e8d5b26dbd80c08"
     end
 
     on_intel do
-      url "https://github.com/robertguss/codeknife/archive/refs/tags/v0.1.0.tar.gz"
-      sha256 "06f0a90ce2c8edeb374118838a45434a816d5fdc3d70dbbf2eede2a752dbb64a"
+      url "https://github.com/robertguss/codeknife/archive/refs/tags/v0.2.0.tar.gz"
+      sha256 "78ef86c9bee6f4f6fae15758f07677c9e624d5db745f66e58eb567dc844719f4"
       depends_on "rust" => :build
     end
   end
 
   on_linux do
     on_intel do
-      url "https://github.com/robertguss/codeknife/releases/download/v0.1.0/codeknife-v0.1.0-x86_64-linux.tar.gz"
-      sha256 "f2b3d561711a2872fc5b07854bb01530431f10845ce4ba66637ba977892a8a0b"
+      url "https://github.com/robertguss/codeknife/releases/download/v0.2.0/codeknife-v0.2.0-x86_64-linux.tar.gz"
+      sha256 "02bb76919054b9fee94e9687c3e0ebbd3b49442eee77dfe1d9d7143f043bbe69"
     end
 
     on_arm do
-      url "https://github.com/robertguss/codeknife/archive/refs/tags/v0.1.0.tar.gz"
-      sha256 "06f0a90ce2c8edeb374118838a45434a816d5fdc3d70dbbf2eede2a752dbb64a"
+      url "https://github.com/robertguss/codeknife/archive/refs/tags/v0.2.0.tar.gz"
+      sha256 "78ef86c9bee6f4f6fae15758f07677c9e624d5db745f66e58eb567dc844719f4"
       depends_on "rust" => :build
     end
   end
