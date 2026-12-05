@@ -1,7 +1,7 @@
 class Dana < Formula
   desc "Fast, private, database-native data language with PII/FERPA tracking"
   homepage "https://github.com/robertguss/dana"
-  version "0.7.3"
+  version "0.7-archive"
   license any_of: ["MIT", "Apache-2.0"]
 
   head do
@@ -17,13 +17,13 @@ class Dana < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/robertguss/dana/releases/download/v0.7.3/dana-v0.7.3-aarch64-macos.tar.gz"
-      sha256 "a917e913177a1119317e5058f60ca49eb4a539cf00af6e55f3fcadaa0ae71945"
+      url "https://github.com/robertguss/dana/releases/download/v0.7-archive/dana-v0.7-archive-aarch64-macos.tar.gz"
+      sha256 "76457cca5555379f2e41808d2c203cd1b3b6f474b894a03f8ecd0737e601a64f"
     end
 
     on_intel do
-      url "https://github.com/robertguss/dana/archive/refs/tags/v0.7.3.tar.gz"
-      sha256 "6affcf82015562080df41f38b0e40781d3e0e3554a9a6ba0294ce9c17b773fad"
+      url "https://github.com/robertguss/dana/archive/refs/tags/v0.7-archive.tar.gz"
+      sha256 "4dd467d483e7a0407698778ba0f42f60ef462e7e1bbbcf0d98416c8c97ac25a0"
       depends_on "pkg-config" => :build
       depends_on "rust" => :build
     end
@@ -31,13 +31,13 @@ class Dana < Formula
 
   on_linux do
     on_intel do
-      url "https://github.com/robertguss/dana/releases/download/v0.7.3/dana-v0.7.3-x86_64-linux.tar.gz"
-      sha256 "a1566d472660dd391c5348987dd9e67f73aaf938e8178aada9ea43514a9622cd"
+      url "https://github.com/robertguss/dana/releases/download/v0.7-archive/dana-v0.7-archive-x86_64-linux.tar.gz"
+      sha256 "9268b4c7c758ca4c8ccc10b56b1cba4c174d991b66546a953af5da3c55beeed3"
     end
 
     on_arm do
-      url "https://github.com/robertguss/dana/archive/refs/tags/v0.7.3.tar.gz"
-      sha256 "6affcf82015562080df41f38b0e40781d3e0e3554a9a6ba0294ce9c17b773fad"
+      url "https://github.com/robertguss/dana/archive/refs/tags/v0.7-archive.tar.gz"
+      sha256 "4dd467d483e7a0407698778ba0f42f60ef462e7e1bbbcf0d98416c8c97ac25a0"
       depends_on "pkg-config" => :build
       depends_on "rust" => :build
     end
