@@ -1,0 +1,58 @@
+class TrustedTs < Formula
+  desc "Strict preemptible TypeScript engine (tts) and zero-trust capability actor host (tts-box)"
+  homepage "https://github.com/robertguss/trusted-ts"
+  version "0.27.0"
+  license any_of: ["MIT", "Apache-2.0"]
+
+  on_macos do
+    on_arm do
+      url "https://github.com/robertguss/trusted-ts/releases/download/v#{version}/trusted-ts-v#{version}-aarch64-apple-darwin.tar.gz"
+      sha256 "ef74324f90fc64e2625d7bc8d6168bc391e4e0522c3beccbd094316dce8c1db2"
+    end
+  end
+
+  on_linux do
+    on_intel do
+      url "https://github.com/robertguss/trusted-ts/releases/download/v#{version}/trusted-ts-v#{version}-x86_64-unknown-linux-gnu.tar.gz"
+      sha256 "513989f9ee56caa5070c3b9edf09993fd24d45f16826f77ccb6fd1d559d08b41"
+    end
+    on_arm do
+      url "https://github.com/robertguss/trusted-ts/releases/download/v#{version}/trusted-ts-v#{version}-aarch64-unknown-linux-gnu.tar.gz"
+      sha256 "3d369e3a0c468d40fe140eaf35e0358a3af4c27a7ca0cb32c4f6ac32b5998785"
+    end
+  end
+
+  depends_on "z3"
+
+  def install
+    bin.install "tts"
+    bin.install "tts-box"
+    doc.install "README.md", "LICENSE-MIT", "LICENSE-APACHE"
+    (doc/"contract").install Dir["contract/*"] if Dir.exist?("contract")
+    (doc/"docs").install Dir["docs/*"] if Dir.exist?("docs")
+  end
+
+  def caveats
+    <<~EOS
+      `tts` and strict-actor `tts-box` (init, dev, doctor, audit, serve, host, mcp, wal, replay)
+      work natively on both macOS and Linux without Node.js or an external TypeScript checker.
+
+      Sandboxed npm boxes require Node.js 22.18+. Installing dependencies requires npm 11.10+.
+      Linux uses Landlock and seccomp-BPF with delegated cgroup v2, user systemd, or container bounds.
+      macOS uses the local macos-seatbelt sandbox with a host-side memory watchdog.
+      Run `tts-box doctor --json` to check sandbox readiness.
+
+    EOS
+  end
+
+  test do
+    assert_match(/\A[0-9a-f]{40}\s*\z/, shell_output("#{bin}/tts --version"))
+    assert_match(/\A[0-9a-f]{40}\s*\z/, shell_output("#{bin}/tts-box --version"))
+    assert_match(/"platform"/, shell_output("#{bin}/tts-box doctor --json", 0))
+    system bin/"tts-box", "init", "--template=webhook", "svc"
+    system bin/"tts", "check", "svc/actor.ts", "svc/actor.test.ts"
+    system bin/"tts", "test", "svc"
+    system bin/"tts", "sim", "--seeds=1..2", "--steps=3", "svc/manifest.json"
+    system bin/"tts", "prove", "svc/manifest.json"
+  end
+end
