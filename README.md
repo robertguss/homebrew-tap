@@ -1,6 +1,6 @@
 # robertguss/homebrew-tap
 
-Official Homebrew tap for [CodeKnife](https://github.com/robertguss/codeknife) (`codeknife`), [Dana](https://github.com/robertguss/dana) (`dana`), [Mo](https://github.com/robertguss/mo) (`mo`), [MoDB](https://github.com/robertguss/modb) (`modb`), [MoBrowse](https://github.com/robertguss/mobrowse) (`mobrowse`), [Arvo](https://github.com/robertguss/arvo) (`arvo`), [Mosh](https://github.com/robertguss/mosh) (`mosh`), [Rain](https://github.com/robertguss/rain) (`rain`), and [trusted-ts](https://github.com/robertguss/trusted-ts) (`trusted-ts`).
+Official Homebrew tap for [CodeKnife](https://github.com/robertguss/codeknife) (`codeknife`), [Dana](https://github.com/robertguss/dana) (`dana`), [Mirage](https://github.com/robertguss/mirage) (`mirage`), [Mo](https://github.com/robertguss/mo) (`mo`), [MoDB](https://github.com/robertguss/modb) (`modb`), [MoBrowse](https://github.com/robertguss/mobrowse) (`mobrowse`), [Arvo](https://github.com/robertguss/arvo) (`arvo`), [Mosh](https://github.com/robertguss/mosh) (`mosh`), [Rain](https://github.com/robertguss/rain) (`rain`), and [trusted-ts](https://github.com/robertguss/trusted-ts) (`trusted-ts`).
 
 ## Install
 
@@ -9,6 +9,7 @@ brew tap robertguss/tap
 
 brew install codeknife
 brew install dana
+brew install mirage             # depends on z3
 brew install mo
 brew install modb               # depends on robertguss/tap/mo
 brew install mobrowse           # depends on robertguss/tap/mo
@@ -23,6 +24,7 @@ Or install directly without tapping first:
 ```sh
 brew install robertguss/tap/codeknife
 brew install robertguss/tap/dana
+brew install robertguss/tap/mirage
 brew install robertguss/tap/mo
 brew install robertguss/tap/modb
 brew install robertguss/tap/mobrowse
@@ -36,6 +38,7 @@ Optional bleeding-edge `--HEAD` builds from `main`:
 
 ```sh
 brew install --HEAD robertguss/tap/codeknife
+brew install --HEAD robertguss/tap/mirage
 brew install --HEAD robertguss/tap/mo
 brew install --HEAD robertguss/tap/mobrowse
 brew install --HEAD robertguss/tap/arvo
@@ -48,6 +51,7 @@ Verify installation:
 ```sh
 codeknife --version
 dana --version
+mirage --version
 mo --version
 modb --help
 mobrowse --help
@@ -56,20 +60,21 @@ mosh doctor
 rain version
 tts --version
 tts-box --version
-brew test robertguss/tap/codeknife robertguss/tap/dana robertguss/tap/mo robertguss/tap/modb robertguss/tap/mobrowse robertguss/tap/arvo robertguss/tap/mosh robertguss/tap/rain robertguss/tap/trusted-ts
+brew test robertguss/tap/codeknife robertguss/tap/dana robertguss/tap/mirage robertguss/tap/mo robertguss/tap/modb robertguss/tap/mobrowse robertguss/tap/arvo robertguss/tap/mosh robertguss/tap/rain robertguss/tap/trusted-ts
 ```
 
 ## Upgrade
 
 ```sh
 brew update
-brew upgrade codeknife dana mo modb mobrowse arvo mosh rain trusted-ts
+brew upgrade codeknife dana mirage mo modb mobrowse arvo mosh rain trusted-ts
 ```
 
 ## Notes
 
 - **CodeKnife:** Apple Silicon macOS and `x86_64` Linux install prebuilt release binaries; Intel macOS, ARM Linux, and `--HEAD` build from source with Rust.
 - **Dana:** Apple Silicon macOS and `x86_64` Linux install prebuilt release binaries; Intel macOS, ARM Linux, and `--HEAD` build from source with Rust + `pkg-config`.
+- **Mirage:** Apple Silicon macOS and `x86_64` Linux install prebuilt release binaries with Homebrew `z3` for formal contract proving (`mirage check --z3`, `spec-probe`, `why-not`, `impact`); Intel macOS, ARM Linux, and `--HEAD` build from source with Rust.
 - **Mo:** Apple Silicon macOS and `x86_64` Linux install prebuilt release binaries; Intel macOS, ARM Linux, and `--HEAD` build from source with Rust.
 - **MoDB:** Installs `modb` CLI and `modb-mcp` bridge wired to `mo`.
 - **MoBrowse:** Installs `mobrowse` and `mobrowse-viewer` zero-Chromium browser binaries/runners wired to `mo`.
