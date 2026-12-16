@@ -1,7 +1,7 @@
 class Mirage < Formula
-  desc "Executable obligation and decision kernel for polyglot applications"
+  desc "Unified living application environment with App Memory, UI, and Z3 kernel"
   homepage "https://github.com/robertguss/mirage"
-  version "0.1.0"
+  version "0.2.0"
   license any_of: ["MIT", "Apache-2.0"]
 
   head do
@@ -14,12 +14,12 @@ class Mirage < Formula
   on_macos do
     on_arm do
       url "https://github.com/robertguss/mirage/releases/download/v#{version}/mirage-v#{version}-aarch64-macos.tar.gz"
-      sha256 "c40ab2a2f64c9f6b83d1dd81b10cf54cd95a0c73c4a6f993963b5c64917a4727"
+      sha256 "da87ea6e769f11d19b54bf2f499f68ade2670a1bb6ede46531800d7996f45313"
     end
 
     on_intel do
       url "https://github.com/robertguss/mirage/archive/refs/tags/v#{version}.tar.gz"
-      sha256 "cbcb38aa81b1e560ec2298fd2bcb8c988d5970aa4cb34fd20d6a6fdbf1affd3e"
+      sha256 "c6c80e2f41bce85bea40d85f93e9c1778e4987fac8b0091b0796da495406d4d6"
       depends_on "rust" => :build
     end
   end
@@ -27,12 +27,12 @@ class Mirage < Formula
   on_linux do
     on_intel do
       url "https://github.com/robertguss/mirage/releases/download/v#{version}/mirage-v#{version}-x86_64-linux.tar.gz"
-      sha256 "a7283e4be16a5d931b6733e65fa0f16bef0b216b2c460f5fe430cb8aa052ab3d"
+      sha256 "e504e8f979d375b9344c6a6cd2715efcc226b913eb030d48e842f03c4ef5b9be"
     end
 
     on_arm do
       url "https://github.com/robertguss/mirage/archive/refs/tags/v#{version}.tar.gz"
-      sha256 "cbcb38aa81b1e560ec2298fd2bcb8c988d5970aa4cb34fd20d6a6fdbf1affd3e"
+      sha256 "c6c80e2f41bce85bea40d85f93e9c1778e4987fac8b0091b0796da495406d4d6"
       depends_on "rust" => :build
     end
   end
@@ -66,5 +66,9 @@ class Mirage < Formula
 
     assert_match(/"ok": true/, shell_output("#{bin}/mirage check #{testpath}/smoke.mir --z3 --audit-rules"))
     assert_match(/"result": 42/, shell_output("#{bin}/mirage eval #{testpath}/smoke.mir bounded_fee '[42]'"))
+
+    app_dir = testpath/"app"
+    assert_match(/"facts_count": 0/, shell_output("#{bin}/mirage memory init #{app_dir}"))
+    assert_match(/"active_nodes": 0/, shell_output("#{bin}/mirage memory status #{app_dir}"))
   end
 end
