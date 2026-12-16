@@ -1,8 +1,8 @@
 class Rain < Formula
   desc "Native systems language with MVS memory safety, BoC concurrency, and VOPR simulation"
   homepage "https://robertguss.github.io/rain/"
-  url "https://github.com/robertguss/rain/archive/refs/tags/v0.8.0.tar.gz"
-  sha256 "cf03da0410542b4a7ab3d9eab7744efc7c7fd929bf2e7c984c94e4c9765ef4e2"
+  url "https://github.com/robertguss/rain/archive/refs/tags/v0.9.0.tar.gz"
+  sha256 "3ae0fc59c46481dd795476c57e815b95a2d555111a4186c6e133200ed1ee9a92"
   head "https://github.com/robertguss/rain.git", branch: "main"
 
   depends_on "python@3.13"
@@ -30,11 +30,12 @@ class Rain < Formula
     end
     system "#{bin}/rain", "new", "smoke"
     cd "smoke" do
-      system "#{bin}/rain", "check", "src/main.rain"
-      system "#{bin}/rain", "test", "src/main.rain"
-      assert_equal "42\n", shell_output("#{bin}/rain run src/main.rain")
-      system "#{bin}/rain", "format", "--check", "--forbid-comments", "src/main.rain"
+      system "#{bin}/rain", "check"
+      system "#{bin}/rain", "test"
+      assert_equal "42\n", shell_output("#{bin}/rain run")
+      system "#{bin}/rain", "format", "--check", "--forbid-comments"
       assert_match "add_bounded", shell_output("#{bin}/rain doc src/main.rain")
+      assert_match "stringify", shell_output("#{bin}/rain doc std.Json")
     end
   end
 end
