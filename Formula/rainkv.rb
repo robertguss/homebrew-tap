@@ -1,7 +1,7 @@
 class Rainkv < Formula
   desc "Zero-GC distributed Raft consensus KV and coordination engine written in pure Rain"
   homepage "https://github.com/robertguss/rainkv"
-  version "0.1.0"
+  version "0.1.1"
   license "MIT"
 
   head do
@@ -11,26 +11,26 @@ class Rainkv < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/robertguss/rainkv/releases/download/v0.1.0/rainkv-v0.1.0-aarch64-macos.tar.gz"
-      sha256 "f7f1cd08cb67e89d230dfbcd858a70336bba4498a13a3d2b4f12d8dce32ac292"
+      url "https://github.com/robertguss/rainkv/releases/download/v0.1.1/rainkv-v0.1.1-aarch64-macos.tar.gz"
+      sha256 "31bb8001d6714622efe48983ce1271247d6554a7356534827eef152667e53b2e"
     end
 
     on_intel do
-      url "https://github.com/robertguss/rainkv/archive/refs/tags/v0.1.0.tar.gz"
-      sha256 "04fb5914f113c73767cd451171392a3e9bdb79373aa870a87c791855ca285241"
+      url "https://github.com/robertguss/rainkv/archive/refs/tags/v0.1.1.tar.gz"
+      sha256 "023fd1c16ddaacd9575017bd5afbe9efe1ac612cdee73fad16d652d350a7e53f"
       depends_on "robertguss/tap/rain" => :build
     end
   end
 
   on_linux do
     on_intel do
-      url "https://github.com/robertguss/rainkv/releases/download/v0.1.0/rainkv-v0.1.0-x86_64-linux.tar.gz"
-      sha256 "ff65457c716e302811e5b05c2d1c08fa205628db9221f172d4ccbe885c4b0f20"
+      url "https://github.com/robertguss/rainkv/releases/download/v0.1.1/rainkv-v0.1.1-x86_64-linux.tar.gz"
+      sha256 "4450a7e46066671e00ba6970603b68a18b1fb15d17b3a3c6f0fdfb25e6451d4a"
     end
 
     on_arm do
-      url "https://github.com/robertguss/rainkv/archive/refs/tags/v0.1.0.tar.gz"
-      sha256 "04fb5914f113c73767cd451171392a3e9bdb79373aa870a87c791855ca285241"
+      url "https://github.com/robertguss/rainkv/archive/refs/tags/v0.1.1.tar.gz"
+      sha256 "023fd1c16ddaacd9575017bd5afbe9efe1ac612cdee73fad16d652d350a7e53f"
       depends_on "robertguss/tap/rain" => :build
     end
   end
