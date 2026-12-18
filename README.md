@@ -1,6 +1,6 @@
 # robertguss/homebrew-tap
 
-Official Homebrew tap for [CodeKnife](https://github.com/robertguss/codeknife) (`codeknife`), [Dana](https://github.com/robertguss/dana) (`dana`), [Mirage](https://github.com/robertguss/mirage) (`mirage`), [Mo](https://github.com/robertguss/mo) (`mo`), [MoDB](https://github.com/robertguss/modb) (`modb`), [MoBrowse](https://github.com/robertguss/mobrowse) (`mobrowse`), [Arvo](https://github.com/robertguss/arvo) (`arvo`), [Mosh](https://github.com/robertguss/mosh) (`mosh`), [Rain](https://github.com/robertguss/rain) (`rain`), [raindb](https://github.com/robertguss/raindb) (`raindb`), and [trusted-ts](https://github.com/robertguss/trusted-ts) (`trusted-ts`).
+Official Homebrew tap for [CodeKnife](https://github.com/robertguss/codeknife) (`codeknife`), [Dana](https://github.com/robertguss/dana) (`dana`), [Mirage](https://github.com/robertguss/mirage) (`mirage`), [Mo](https://github.com/robertguss/mo) (`mo`), [MoDB](https://github.com/robertguss/modb) (`modb`), [MoBrowse](https://github.com/robertguss/mobrowse) (`mobrowse`), [Arvo](https://github.com/robertguss/arvo) (`arvo`), [Mosh](https://github.com/robertguss/mosh) (`mosh`), [Rain](https://github.com/robertguss/rain) (`rain`), [raindb](https://github.com/robertguss/raindb) (`raindb`), [rainkv](https://github.com/robertguss/rainkv) (`rainkv`), and [trusted-ts](https://github.com/robertguss/trusted-ts) (`trusted-ts`).
 
 ## Install
 
@@ -17,6 +17,7 @@ brew install arvo               # depends on robertguss/tap/mo, modb, and mobrow
 brew install mosh               # depends on robertguss/tap/mo, modb, and arvo
 brew install rain
 brew install raindb
+brew install rainkv
 brew install trusted-ts         # installs tts and tts-box (depends on z3)
 ```
 
@@ -33,6 +34,7 @@ brew install robertguss/tap/arvo
 brew install robertguss/tap/mosh
 brew install robertguss/tap/rain
 brew install robertguss/tap/raindb
+brew install robertguss/tap/rainkv
 brew install robertguss/tap/trusted-ts
 ```
 
@@ -47,6 +49,7 @@ brew install --HEAD robertguss/tap/arvo
 brew install --HEAD robertguss/tap/mosh
 brew install --HEAD robertguss/tap/rain
 brew install --HEAD robertguss/tap/raindb
+brew install --HEAD robertguss/tap/rainkv
 ```
 
 Verify installation:
@@ -62,16 +65,17 @@ arvo --help
 mosh doctor
 rain version
 raindb --version
+rainkv --version
 tts --version
 tts-box --version
-brew test robertguss/tap/codeknife robertguss/tap/dana robertguss/tap/mirage robertguss/tap/mo robertguss/tap/modb robertguss/tap/mobrowse robertguss/tap/arvo robertguss/tap/mosh robertguss/tap/rain robertguss/tap/raindb robertguss/tap/trusted-ts
+brew test robertguss/tap/codeknife robertguss/tap/dana robertguss/tap/mirage robertguss/tap/mo robertguss/tap/modb robertguss/tap/mobrowse robertguss/tap/arvo robertguss/tap/mosh robertguss/tap/rain robertguss/tap/raindb robertguss/tap/rainkv robertguss/tap/trusted-ts
 ```
 
 ## Upgrade
 
 ```sh
 brew update
-brew upgrade codeknife dana mirage mo modb mobrowse arvo mosh rain raindb trusted-ts
+brew upgrade codeknife dana mirage mo modb mobrowse arvo mosh rain raindb rainkv trusted-ts
 ```
 
 ## Notes
@@ -86,6 +90,7 @@ brew upgrade codeknife dana mirage mo modb mobrowse arvo mosh rain raindb truste
 - **Mosh:** Apple Silicon macOS and `x86_64` Linux install prebuilt release binaries (with `mo`, `modb`, `arvo`, and the Arvo companion UI pre-wired); Intel macOS, ARM Linux, and `--HEAD` build from source with Rust + Node.
 - **Rain:** Builds its zero-dependency C17 compiler (`rainc`) and relocatable CLI + `std/` from the GitHub source tarball on macOS (Apple Silicon & Intel) and Linux (`python@3.13` + system `clang` on macOS or Homebrew `llvm` on Linux).
 - **raindb:** Apple Silicon macOS and `x86_64` Linux install prebuilt release binaries (`~913 KB`, zero runtime dependencies); Intel macOS, ARM Linux, and `--HEAD` build from source with `robertguss/tap/rain`.
+- **rainkv:** Apple Silicon macOS and `x86_64` Linux install prebuilt release binaries (`~743 KB`, zero runtime dependencies); Intel macOS, ARM Linux, and `--HEAD` build from source with `robertguss/tap/rain`.
 - **trusted-ts:** Installs prebuilt `tts` and `tts-box` binaries on Apple Silicon macOS, `x86_64` Linux, and `aarch64` Linux with Homebrew `z3` for formal proving (`tts prove`).
 - **Automation:** Pushing a `v*` tag to any of the repositories triggers its `.github/workflows/release.yml` workflow, publishes the GitHub Release, and updates its formula in this tap automatically when `HOMEBREW_TAP_TOKEN` is configured.
 
