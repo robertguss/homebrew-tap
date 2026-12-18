@@ -81,7 +81,7 @@ brew upgrade codeknife dana mirage mo modb mobrowse arvo mosh rain raindb rainkv
 ## Notes
 
 - **CodeKnife:** Apple Silicon macOS and `x86_64` Linux install prebuilt release binaries; Intel macOS, ARM Linux, and `--HEAD` build from source with Rust.
-- **Dana:** Apple Silicon macOS and `x86_64` Linux install prebuilt release binaries; Intel macOS, ARM Linux, and `--HEAD` build from source with Rust + `pkg-config`.
+- **Dana:** Apple Silicon macOS and `x86_64` Linux install prebuilt release binaries (zero external runtime dependencies); Intel macOS, ARM Linux, and `--HEAD` build from source with Rust.
 - **Mirage:** Apple Silicon macOS and `x86_64` Linux install prebuilt release binaries with Homebrew `z3` for formal contract proving (`mirage check --z3`, `spec-probe`, `why-not`, `impact`); Intel macOS, ARM Linux, and `--HEAD` build from source with Rust.
 - **Mo:** Apple Silicon macOS and `x86_64` Linux install prebuilt release binaries; Intel macOS, ARM Linux, and `--HEAD` build from source with Rust.
 - **MoDB:** Installs `modb` CLI and `modb-mcp` bridge wired to `mo`.
