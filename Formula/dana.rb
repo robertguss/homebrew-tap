@@ -1,7 +1,7 @@
 class Dana < Formula
   desc "Regulated ETL language with PII/FERPA tracking, grain proofs, and zero-live-data MCP"
   homepage "https://github.com/robertguss/dana"
-  version "0.12.1-beta"
+  version "0.12.2-beta"
   license any_of: ["MIT", "Apache-2.0"]
 
   head do
@@ -11,26 +11,26 @@ class Dana < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/robertguss/dana/releases/download/v0.12.1-beta/dana-v0.12.1-beta-aarch64-macos.tar.gz"
-      sha256 "3c03d4e101a40f7a045336cdbc13cecafaaeb3ee63dc4c9a9be5e762bba0a40f"
+      url "https://github.com/robertguss/dana/releases/download/v0.12.2-beta/dana-v0.12.2-beta-aarch64-macos.tar.gz"
+      sha256 "af4d619bee5d9e52c945e8fde7313e42a89e77e9838c88a255a1ee8c8f78b544"
     end
 
     on_intel do
-      url "https://github.com/robertguss/dana/archive/refs/tags/v0.12.1-beta.tar.gz"
-      sha256 "b5e65fe75d69bdedf5f8db9cd6bcee8eed896c620bc2402d40f21a68eb0188cf"
+      url "https://github.com/robertguss/dana/archive/refs/tags/v0.12.2-beta.tar.gz"
+      sha256 "743023fccd383374ef86d58b3570b1fd39280625f83aaaf67196258b167d3d00"
       depends_on "rust" => :build
     end
   end
 
   on_linux do
     on_intel do
-      url "https://github.com/robertguss/dana/releases/download/v0.12.1-beta/dana-v0.12.1-beta-x86_64-linux.tar.gz"
-      sha256 "1ba61979195e27be5576c58e7b38823723b0f96d98f11467360cf204e526236d"
+      url "https://github.com/robertguss/dana/releases/download/v0.12.2-beta/dana-v0.12.2-beta-x86_64-linux.tar.gz"
+      sha256 "185b5bb313bc06f0229fa50c5c4898b47ebd66c9628da5f1e2ab993661174522"
     end
 
     on_arm do
-      url "https://github.com/robertguss/dana/archive/refs/tags/v0.12.1-beta.tar.gz"
-      sha256 "b5e65fe75d69bdedf5f8db9cd6bcee8eed896c620bc2402d40f21a68eb0188cf"
+      url "https://github.com/robertguss/dana/archive/refs/tags/v0.12.2-beta.tar.gz"
+      sha256 "743023fccd383374ef86d58b3570b1fd39280625f83aaaf67196258b167d3d00"
       depends_on "rust" => :build
     end
   end
